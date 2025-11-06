@@ -2,10 +2,13 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:session_propose/screens/home_screen.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart'; // Import the package
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_native_splash/flutter_native_splash.dart'; // 1. Import the package
 
 Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
+  // 2. Preserve the splash screen
+  WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
+  FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
 
   // Load environment variables from .env file
   await dotenv.load(fileName: ".env");
@@ -17,6 +20,9 @@ Future<void> main() async {
   );
 
   runApp(const MyApp());
+
+  // 3. Remove the splash screen after app initialization
+  FlutterNativeSplash.remove();
 }
 
 // Helper to access the Supabase client easily throughout the app
